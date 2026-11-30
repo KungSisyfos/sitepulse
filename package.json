@@ -1,0 +1,36 @@
+{
+  "name": "sitepulse",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/KungSisyfos/sitepulse#readme",
+  "bugs": {
+    "url": "https://github.com/KungSisyfos/sitepulse/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KungSisyfos/sitepulse.git"
+  },
+  "license": "ISC",
+  "author": "Philip Andersson",
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
