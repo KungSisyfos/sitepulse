@@ -1,6 +1,7 @@
 import express, { type Express, type Request, type Response } from "express";
 import dotenv from "dotenv";
 import { router } from "./routes";
+import { runChecks } from "./checker";
 
 dotenv.config();
 
@@ -18,4 +19,6 @@ app.use("/api", router);
 
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
+  runChecks();
+  setInterval(runChecks, 5 * 60 * 1000);
 });
