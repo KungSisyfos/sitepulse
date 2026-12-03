@@ -1,6 +1,6 @@
-import { Router, Request, Response } from "express";
-import { pool } from "./db";
-import * as z from "zod";
+import { Router, Request, Response } from 'express';
+import { pool } from './db';
+import * as z from 'zod';
 
 export const router = Router();
 
@@ -9,10 +9,10 @@ const monitorsSchema = z.object({
   url: z.url(),
 });
 
-router.get("/monitors", async (_req: Request, res: Response) => {
+router.get('/monitors', async (_req: Request, res: Response) => {
   try {
     const result = await pool.query(
-      "SELECT * FROM monitors ORDER BY created_at DESC ",
+      'SELECT * FROM monitors ORDER BY created_at DESC '
     );
     res.send(result.rows);
   } catch (err) {
@@ -23,7 +23,7 @@ router.get("/monitors", async (_req: Request, res: Response) => {
   }
 });
 
-router.post("/monitors", async (req: Request, res: Response) => {
+router.post('/monitors', async (req: Request, res: Response) => {
   const parsed = monitorsSchema.safeParse(req.body);
 
   if (!parsed.success) {
@@ -36,26 +36,31 @@ router.post("/monitors", async (req: Request, res: Response) => {
 
   try {
     const result = await pool.query(
-      "INSERT INTO monitors (name, url) VALUES ($1, $2) RETURNING * ",
-      [name, url],
+      'INSERT INTO monitors (name, url) VALUES ($1, $2) RETURNING * ',
+      [name, url]
     );
     res.status(201).json({
-      message: "Name and URL was added to monitors",
+      message: 'Name and URL was added to monitors',
       result: result.rows[0],
     });
   } catch (err) {
     console.error(err);
     if (
-      typeof err === "object" &&
+      typeof err === 'object' &&
       err !== null &&
-      "code" in err &&
-      err.code === "23505"
+      'code' in err &&
+      err.code === '23505'
     ) {
-      res.status(409).json({ error: "This URL is already monitored" });
+      res.status(409).json({ error: 'This URL is already monitored' });
       return;
     }
 
     console.error(err);
-    res.status(500).json({ error: "Could not save monitor in database" });
+    res.status(500).json({ error: 'Could not save monitor in database' });
   }
 });
+
+router.get(
+  '/api/monitors/:id/stats',
+  async (req: Request, res: Response) => {}
+);
