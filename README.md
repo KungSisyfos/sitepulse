@@ -2,14 +2,14 @@
 
 A light weight REST-API and background service for uptime and preformance surveillance, built in TypeScript, Node.js Express and PostgreSQL.
 
-## Funktioner
+## Features
 
 - **Register and list sites** (`POST /api/monitors`, `GET /api/monitors`) with input validation using Zod and duplication protection for PostgreSQL (`409 Conflict`).
 - **Automatic background check** that pings active URLs at intervals, measures response time in milliseconds and logs HTTP status as well as network errors.
 - **24 hour statistics** (`GET /api/monitors/:id/stats`) calculated directly in SQL using aggreagtion for uptime percentage and average response time
 - **Unit testing** using Vitest and a mocked `fetch` to verify status codes and network errors.
 
-## Kom igång
+## Getting started
 
 1. **Install dependencies:**
 
